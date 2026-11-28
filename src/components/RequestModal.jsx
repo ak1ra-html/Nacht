@@ -72,7 +72,7 @@ export default function RequestModal({ onClose }) {
   }
 
   return (
-    <div className="overlay" onClick={onClose}>
+    <div className="overlay" data-lenis-prevent onClick={onClose}>
       <form className="modal modal-wide" onClick={(e) => e.stopPropagation()} onSubmit={submit}>
         {done ? (
           <>

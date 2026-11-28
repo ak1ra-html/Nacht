@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { supabase, safeUrl } from '../lib/supabase.js'
 import { normalizeUrl, uploadImage } from '../lib/helpers.js'
 
-const EMPTY = { replace_name: '', download_url: '', thumbnail_url: '', is_free: true }
+const EMPTY = { replace_name: '', download_url: '', thumbnail_url: '', is_free: true, price: '' }
 
 export default function VariantManager({ script, onChanged, onClose }) {
   const variants = script.script_variants || []
@@ -34,6 +34,7 @@ export default function VariantManager({ script, onChanged, onClose }) {
       download_url: v.download_url || '',
       thumbnail_url: v.thumbnail_url || '',
       is_free: v.is_free !== false,
+      price: v.price || '',
     })
   }
 
@@ -58,6 +59,7 @@ export default function VariantManager({ script, onChanged, onClose }) {
         download_url: downloadUrl,
         thumbnail_url,
         is_free: form.is_free,
+        price: form.is_free ? null : form.price.trim() || null,
       }
 
       const query = editingId
@@ -115,6 +117,13 @@ export default function VariantManager({ script, onChanged, onClose }) {
             </select>
           </label>
         </div>
+
+        {!form.is_free && (
+          <label>
+            Harga (opsional, tampil di tombol Buy)
+            <input value={form.price} onChange={set('price')} placeholder="Rp10.000" />
+          </label>
+        )}
 
         <label>
           {form.is_free ? 'Link download' : 'Link beli (mis. chat WhatsApp)'}

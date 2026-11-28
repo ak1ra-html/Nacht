@@ -3,11 +3,13 @@ import { supabase } from '../lib/supabase.js'
 import { uploadImage, normalizeUrl, getYouTubeId } from '../lib/helpers.js'
 import VariantManager from './VariantManager.jsx'
 import RequestsManager from './RequestsManager.jsx'
+import StatsPanel from './StatsPanel.jsx'
+import TutorialManager from './TutorialManager.jsx'
 
-const EMPTY = { title: '', description: '', youtube_url: '', thumbnail_url: '', status: 'published', release_note: '' }
+const EMPTY = { title: '', description: '', features: '', youtube_url: '', thumbnail_url: '', status: 'published', release_note: '' }
 
 export default function AdminPanel({ scripts, onChanged, onClose, onLogout }) {
-  const [tab, setTab] = useState('scripts')
+  const [tab, setTab] = useState('ringkasan')
   const [newRequests, setNewRequests] = useState(0)
 
   const [form, setForm] = useState(EMPTY)
@@ -47,6 +49,7 @@ export default function AdminPanel({ scripts, onChanged, onClose, onLogout }) {
     setForm({
       title: item.title || '',
       description: item.description || '',
+      features: item.features || '',
       youtube_url: item.youtube_url || '',
       thumbnail_url: item.thumbnail_url || '',
       status: item.status || 'published',
@@ -80,6 +83,7 @@ export default function AdminPanel({ scripts, onChanged, onClose, onLogout }) {
       const payload = {
         title: form.title.trim(),
         description: form.description.trim() || null,
+        features: form.features.trim() || null,
         youtube_url: ytRaw ? normalizeUrl(ytRaw) : null,
         thumbnail_url,
         status: form.status,
@@ -152,14 +156,22 @@ export default function AdminPanel({ scripts, onChanged, onClose, onLogout }) {
       </div>
 
       <div className="tabs">
+        <button className={`tab ${tab === 'ringkasan' ? 'tab-on' : ''}`} onClick={() => setTab('ringkasan')}>
+          Ringkasan
+        </button>
         <button className={`tab ${tab === 'scripts' ? 'tab-on' : ''}`} onClick={() => setTab('scripts')}>
           Script
+        </button>
+        <button className={`tab ${tab === 'tutorial' ? 'tab-on' : ''}`} onClick={() => setTab('tutorial')}>
+          Tutorial
         </button>
         <button className={`tab ${tab === 'requests' ? 'tab-on' : ''}`} onClick={() => setTab('requests')}>
           Request{newRequests > 0 && <span className="dot">{newRequests}</span>}
         </button>
       </div>
 
+      {tab === 'ringkasan' && <StatsPanel scripts={scripts} newRequests={newRequests} />}
+      {tab === 'tutorial' && <TutorialManager />}
       {tab === 'requests' && <RequestsManager onCount={setNewRequests} />}
 
       {tab === 'scripts' && (
@@ -201,6 +213,16 @@ export default function AdminPanel({ scripts, onChanged, onClose, onLogout }) {
                 value={form.description}
                 onChange={set('description')}
                 placeholder={'Tulis deskripsi. Tekan Enter untuk baris baru,\nkosongkan satu baris untuk jarak antar paragraf.'}
+              />
+            </label>
+
+            <label>
+              Fitur & Kelebihan (opsional, satu baris = satu poin)
+              <textarea
+                rows="5"
+                value={form.features}
+                onChange={set('features')}
+                placeholder={'Support Audio 3 Bahasa\nFull Effect\nWork Classic & Rank'}
               />
             </label>
 
