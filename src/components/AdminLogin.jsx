@@ -33,7 +33,7 @@ export default function AdminLogin({ onSuccess, onClose }) {
   }
 
   return (
-    <div className="overlay" data-lenis-prevent onClick={onClose}>
+    <div className="overlay" onClick={onClose}>
       <form className="modal" onClick={(e) => e.stopPropagation()} onSubmit={submit}>
         <h2>Masuk Admin</h2>
         <label>

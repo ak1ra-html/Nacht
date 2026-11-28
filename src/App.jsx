@@ -8,9 +8,6 @@ import AdminLogin from './components/AdminLogin.jsx'
 import AdminPanel from './components/AdminPanel.jsx'
 import SocialLinks from './components/SocialLinks.jsx'
 import TutorialModal from './components/TutorialModal.jsx'
-import { AnimatePresence } from 'motion/react'
-import { gsap } from 'gsap'
-import { startSmooth } from './lib/smooth.js'
 import { sfx, soundOn, setSound, pasangSuaraGlobal } from './lib/sound.js'
 
 export default function App() {
@@ -21,7 +18,6 @@ export default function App() {
   const [openId, setOpenId] = useState(null)
   const [showRequest, setShowRequest] = useState(false)
   const [showTutorial, setShowTutorial] = useState(false)
-  const heroRef = useRef(null)
   const [tab, setTab] = useState('semua')
   const [snd, setSnd] = useState(soundOn())
   const [toast, setToast] = useState('')
@@ -65,22 +61,6 @@ export default function App() {
 
   // Suara untuk semua tombol di web (lihat lib/sound.js).
   useEffect(() => pasangSuaraGlobal(), [])
-
-  // Scroll halus (Lenis).
-  useEffect(() => startSmooth(), [])
-
-  // Animasi pembuka hero (GSAP). Dilewati kalau pengunjung memilih "kurangi gerakan".
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-      tl.from('.hero-circle', { autoAlpha: 0, duration: 1.4 }, 0)
-        .from('.hero-small', { y: 14, autoAlpha: 0, duration: 0.6 }, 0.1)
-        .from('.hero-big > span', { y: 38, autoAlpha: 0, duration: 0.8, stagger: 0.14 }, 0.25)
-        .from('.hero .art', { autoAlpha: 0, duration: 0.7, stagger: 0.12 }, 0.6)
-    }, heroRef)
-    return () => ctx.revert()
-  }, [])
 
   // Keamanan: sesi admin tidak pernah dipulihkan. Setiap halaman dibuka/di-refresh,
   // sesi lama yang tersisa di browser dihapus, jadi login harus diulang.
@@ -168,7 +148,7 @@ export default function App() {
         </div>
       </header>
 
-      <section className="hero" ref={heroRef}>
+      <section className="hero">
         <div className="hero-bg" aria-hidden="true">
           <div className="hero-circle">
             <img src="/art/circle.svg" alt="" draggable="false" />
@@ -234,8 +214,8 @@ export default function App() {
         {published.length > 0 && shown.length === 0 && <p className="muted center">Belum ada script di bagian ini.</p>}
         {shown.length > 0 && (
           <div className="grid">
-            {shown.map((item, i) => (
-              <ScriptCard key={item.id} item={item} index={i} onOpen={(s) => setOpenId(s.id)} />
+            {shown.map((item) => (
+              <ScriptCard key={item.id} item={item} onOpen={(s) => setOpenId(s.id)} />
             ))}
           </div>
         )}
@@ -265,23 +245,18 @@ export default function App() {
         <img className="foot-apple" src="/art/apple.webp" alt="" draggable="false" />
       </footer>
 
-      <AnimatePresence>
-        {openScript && (
-          <ScriptModal
-            key={openScript.id}
-            script={openScript}
-            onClose={() => setOpenId(null)}
-            onDownload={handleDownload}
-            onToast={showToast}
-          />
-        )}
-      </AnimatePresence>
+      {openScript && (
+        <ScriptModal
+          script={openScript}
+          onClose={() => setOpenId(null)}
+          onDownload={handleDownload}
+          onToast={showToast}
+        />
+      )}
 
       {toast && <div className="toast" role="status">{toast}</div>}
 
-      <AnimatePresence>
-        {showTutorial && <TutorialModal key="tutorial" onClose={() => setShowTutorial(false)} />}
-      </AnimatePresence>
+      {showTutorial && <TutorialModal onClose={() => setShowTutorial(false)} />}
 
       {showRequest && <RequestModal onClose={() => setShowRequest(false)} />}
 

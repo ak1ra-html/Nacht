@@ -606,10 +606,3 @@ a.tut-item:hover { border-color: var(--accent); transform: translateY(-2px); }
 .stat-n.txt { font-size: 20px; line-height: 1.3; overflow-wrap: anywhere; }
 .stat.kredit { border-color: var(--accent); background: linear-gradient(135deg, var(--panel-2), #2a0a10); }
 .stat.kredit .stat-n { color: var(--accent-2); letter-spacing: 1px; }
-
-/* ===== Lenis (scroll halus) + animasi Motion/GSAP ===== */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
-.lenis.lenis-stopped { overflow: hidden; }
-.sheet.detail { animation: none; } /* masuk/keluar jendela diatur Motion */

@@ -1,6 +1,3 @@
-import { useEffect, useRef } from 'react'
-import { gsap } from 'gsap'
-
 const PEMBUAT = 'Akira' // nama pembuat yang tampil di Ringkasan
 
 // Ringkasan untuk memantau isi dan aktivitas web (dihitung dari data yang sudah dimuat).
@@ -20,25 +17,12 @@ export default function StatsPanel({ scripts, newRequests }) {
     ['Replace premium', paid, ''],
     ['Request baru', newRequests, newRequests ? 'cek tab Request' : 'belum ada'],
   ]
-  const box = useRef(null)
-  const sig = kartu.map((k) => k[1]).join(',')
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray('.stat-n[data-n]').forEach((el) => {
-        const o = { v: 0 }
-        gsap.to(o, { v: Number(el.dataset.n), duration: 0.9, ease: 'power2.out', onUpdate: () => { el.textContent = Math.round(o.v) } })
-      })
-    }, box)
-    return () => ctx.revert()
-  }, [sig])
-
   return (
-    <div className="stats" ref={box}>
+    <div className="stats">
       <div className="stat-grid">
         {kartu.map(([n, v, s]) => (
           <div className="stat" key={n}>
-            <span className="stat-n" data-n={v}>{v}</span>
+            <span className="stat-n">{v}</span>
             <span className="stat-l">{n}</span>
             {s && <span className="stat-s">{s}</span>}
           </div>

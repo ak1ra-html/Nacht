@@ -1,4 +1,3 @@
-import { motion, AnimatePresence } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { safeUrl } from '../lib/supabase.js'
 import { getYouTubeId } from '../lib/helpers.js'
@@ -45,21 +44,8 @@ export default function ScriptModal({ script, onClose, onDownload, onToast }) {
   }, [onClose])
 
   return (
-    <motion.div
-      className="overlay sheet-wrap"
-      data-lenis-prevent
-      onClick={onClose}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
-    >
-      <motion.div
-        className="sheet detail"
-        initial={{ y: 48, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        exit={{ y: 48, opacity: 0 }}
-        transition={{ type: 'spring', damping: 30, stiffness: 340 }} role="dialog" aria-modal="true" aria-label={script.title} onClick={(e) => e.stopPropagation()}>
+    <div className="overlay sheet-wrap" onClick={onClose}>
+      <div className="sheet detail" role="dialog" aria-modal="true" aria-label={script.title} onClick={(e) => e.stopPropagation()}>
         <div className="detail-bar">
           <span className="grabber" aria-hidden="true" />
           <button className="btn detail-close" data-sfx="tutup" onClick={onClose}>✕ Tutup</button>
@@ -120,28 +106,18 @@ export default function ScriptModal({ script, onClose, onDownload, onToast }) {
                       <span className="count">Link tidak valid</span>
                     )}
                   </div>
-                  <AnimatePresence initial={false}>
-                    {isOpen && img && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25 }}
-                        style={{ overflow: 'hidden' }}
-                      >
-                        <div className="rep-body">
-                          <img src={img} alt={`${script.title} replace ${v.replace_name}`} />
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {isOpen && img && (
+                    <div className="rep-body">
+                      <img src={img} alt={`${script.title} replace ${v.replace_name}`} />
+                    </div>
+                  )}
                 </div>
               )
             })}
             {variants.length === 0 && <p className="muted">Belum ada replace untuk script ini.</p>}
           </div>
         </section>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   )
 }

@@ -1,7 +1,6 @@
-import { motion } from 'motion/react'
 import { getYouTubeId } from '../lib/helpers.js'
 
-export default function ScriptCard({ item, onOpen, index = 0 }) {
+export default function ScriptCard({ item, onOpen }) {
   const variants = item.script_variants || []
   const cover = item.thumbnail_url || variants.find((v) => v.thumbnail_url)?.thumbnail_url
   const hasFree = variants.some((v) => v.is_free !== false)
@@ -15,20 +14,7 @@ export default function ScriptCard({ item, onOpen, index = 0 }) {
   }
 
   return (
-    <motion.article
-      className="card card-click"
-      role="button"
-      data-sfx="buka"
-      tabIndex={0}
-      onClick={() => onOpen(item)}
-      onKeyDown={onKey}
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '0px 0px -40px 0px' }}
-      transition={{ duration: 0.45, delay: Math.min(index, 6) * 0.06, ease: 'easeOut' }}
-      whileHover={{ y: -4, transition: { duration: 0.18, delay: 0 } }}
-      whileTap={{ scale: 0.985, transition: { duration: 0.1, delay: 0 } }}
-    >
+    <article className="card card-click" role="button" data-sfx="buka" tabIndex={0} onClick={() => onOpen(item)} onKeyDown={onKey}>
       <div className="card-thumb">
         {cover ? <img src={cover} alt={item.title} loading="lazy" /> : <div className="thumb-empty">Tanpa gambar</div>}
         <span className="kinds">
@@ -47,6 +33,6 @@ export default function ScriptCard({ item, onOpen, index = 0 }) {
           <span className="btn btn-primary">Lihat detail</span>
         </div>
       </div>
-    </motion.article>
+    </article>
   )
 }

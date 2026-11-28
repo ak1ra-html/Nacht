@@ -1,4 +1,3 @@
-import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { safeUrl, supabase, isConfigured } from '../lib/supabase.js'
 import { sfx } from '../lib/sound.js'
@@ -31,21 +30,8 @@ export default function TutorialModal({ onClose }) {
   }, [onClose])
 
   return (
-    <motion.div
-      className="overlay sheet-wrap"
-      data-lenis-prevent
-      onClick={onClose}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
-    >
-      <motion.div
-        className="sheet detail"
-        initial={{ y: 48, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        exit={{ y: 48, opacity: 0 }}
-        transition={{ type: 'spring', damping: 30, stiffness: 340 }} role="dialog" aria-modal="true" aria-label="Tutorial pemasangan" onClick={(e) => e.stopPropagation()}>
+    <div className="overlay sheet-wrap" onClick={onClose}>
+      <div className="sheet detail" role="dialog" aria-modal="true" aria-label="Tutorial pemasangan" onClick={(e) => e.stopPropagation()}>
         <div className="detail-bar">
           <span className="grabber" aria-hidden="true" />
           <button className="btn detail-close" onClick={onClose}>✕ Tutup</button>
@@ -72,7 +58,7 @@ export default function TutorialModal({ onClose }) {
           })}
           {daftar && daftar.length === 0 && <p className="muted center">Belum ada tutorial.</p>}
         </div>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   )
 }
